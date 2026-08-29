@@ -23,7 +23,7 @@ public class ProductBasket {
     }
 
     //Method counts special products
-    public long countSpecialProducts() {
+    public long getSpecialCount() {
         return products.values()
                 .stream()
                 .flatMap(Collection::stream)
@@ -40,7 +40,7 @@ public class ProductBasket {
                     .flatMap(Collection::stream)
                     .forEach(System.out::println);
             System.out.println("Итого: " + getTotalBasketCost());
-            System.out.println("Специальных товаров: " + countSpecialProducts());
+            System.out.println("Специальных товаров: " + getSpecialCount());
         }
 
     }
