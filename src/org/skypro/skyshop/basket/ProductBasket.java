@@ -2,10 +2,7 @@ package org.skypro.skyshop.basket;
 
 import org.skypro.skyshop.product.Product;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 public class ProductBasket {
     // Basket contains a list of products
@@ -19,44 +16,29 @@ public class ProductBasket {
 
     //Method for obtaining the total basket cost
     public int getTotalBasketCost() {
-        int totalCost = 0;
-        for (List<Product> listProduct : products.values()) {
-            for (Product product : listProduct) {
-                if (product != null) {
-                    totalCost += product.getPrice();
-                }
-            }
-        }
-        return totalCost;
+        return products.values()
+                .stream()
+                .flatMap(Collection::stream)
+                .mapToInt(Product::getPrice).sum();
     }
 
     //Method counts special products
-    public int countSpecialProducts() {
-        int iCount = 0;
-        for (List<Product> listProduct : products.values()) {
-            for (Product product : listProduct) {
-                if (product != null && product.isSpecial()) {
-                    iCount++;
-                }
-            }
-        }
-        return iCount;
+    public long countSpecialProducts() {
+        return products.values()
+                .stream()
+                .flatMap(Collection::stream)
+                .filter(Product::isSpecial).count();
     }
 
     //Method prints the basket contents
     public void printBasketContents() {
-        boolean emptybasket = true;
-        for (List<Product> listProduct : products.values()) {
-            for (Product product : listProduct) {
-                if (product != null) {
-                    System.out.println(product.toString());
-                    emptybasket = false;
-                }
-            }
-        }
-        if (emptybasket) {
+        if (products.isEmpty()) {
             System.out.println("В корзине пусто");
         } else {
+            products.values()
+                    .stream()
+                    .flatMap(Collection::stream)
+                    .forEach(System.out::println);
             System.out.println("Итого: " + getTotalBasketCost());
             System.out.println("Специальных товаров: " + countSpecialProducts());
         }

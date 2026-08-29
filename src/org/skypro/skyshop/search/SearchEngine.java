@@ -28,8 +28,9 @@ public class SearchEngine {
             return iRes;
         };
 
-        return searchables.stream().filter(searchable -> searchable != null &&
-                searchable.getSearchTerm().toLowerCase().contains(searchTerm.toLowerCase()))
+        return searchables.stream()
+                .filter(searchable -> searchable != null &&
+                        searchable.getSearchTerm().toLowerCase().contains(searchTerm.toLowerCase()))
                 .collect(Collectors.toCollection(() -> new TreeSet<>(iComp)));
     }
 
