@@ -6,6 +6,7 @@ import java.util.Comparator;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.TreeSet;
+import java.util.stream.Collectors;
 
 public class SearchEngine {
     private final Set<Searchable> searchables;
@@ -27,13 +28,10 @@ public class SearchEngine {
             return iRes;
         };
 
-        Set<Searchable> elements = new TreeSet<>(iComp);
-        for (Searchable searchable : searchables) {
-            if (searchable != null && searchable.getSearchTerm().toLowerCase().contains(searchTerm.toLowerCase())) {
-                elements.add(searchable);
-            }
-        }
-        return elements;
+        return searchables.stream()
+                .filter(searchable -> searchable != null &&
+                        searchable.getSearchTerm().toLowerCase().contains(searchTerm.toLowerCase()))
+                .collect(Collectors.toCollection(() -> new TreeSet<>(iComp)));
     }
 
     public Searchable getMostEqualElement(String search) throws BestResultNotFound {
